@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Refugio Eterno</title>
+
+    <!-- Configuración PWA (App Instalable) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a1936">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nuestro Refugio">
+    <link rel="apple-touch-icon" href="icono.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'antique': ['Cinzel', 'serif'],
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Lora', 'serif'],
+                    },
+                    colors: {
+                        'obsidian': '#0f0a14',
+                        'night-plum': '#1a1025',
+                        'velvet-wine': '#4a1936',
+                        'dusty-rose': '#d8a7b1',
+                        'antique-cream': '#f6ece3',
+                        'parchment': '#eaddcf',
+                        'muted-gold': '#c9a66b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0a14;
+            background-image: 
+                radial-gradient(circle at 20% 25%, rgba(74, 25, 54, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 80% 75%, rgba(45, 22, 69, 0.4) 0%, transparent 50%);
+            color: #f6ece3;
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+        }
+
+        .antique-card {
+            background: linear-gradient(145deg, rgba(26, 16, 37, 0.92), rgba(15, 10, 20, 0.96));
+            border: 1px solid rgba(201, 166, 107, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(74, 25, 54, 0.2);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .antique-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(216, 167, 177, 0.65);
+            box-shadow: 0 14px 35px -8px rgba(74, 25, 54, 0.55), inset 0 0 20px rgba(201, 166, 107, 0.12);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.9s ease forwards;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: #c9a66b;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            height: 1px;
+            flex-grow: 1;
+            max-width: 120px;
+            background: linear-gradient(90deg, transparent, #c9a66b, transparent);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0a14; }
+        ::-webkit-scrollbar-thumb {
+            background: #4a1936;
+            border-radius: 4px;
+            border: 1px solid #c9a66b44;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #6b244e; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-velvet-wine selection:text-antique-cream">
+
+    <!-- Menú de navegación superior (Sticky) -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-muted-gold/25 shadow-lg">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-2">
+            <a href="#inicio" class="font-antique text-base sm:text-xl tracking-widest text-muted-gold hover:text-dusty-rose transition-colors flex items-center gap-2 shrink-0">
+                <svg class="w-5 h-5 text-dusty-rose" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Para Ti</span>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-6 text-xs sm:text-base">
+                <a href="#poemas" class="font-display tracking-wide text-antique-cream/90 hover:text-muted-gold transition-colors px-1.5 py-1 border-b border-transparent hover:border-muted-gold/60 whitespace-nowrap">
+                    Escritos
+                </a>
+                <a href="#galeria" class="font-display tracking-wide text-antique-cream/90 hover:text-muted-gold transition-colors px-1.5 py-1 border-b border-transparent hover:border-muted-gold/60 whitespace-nowrap">
+                    Galería
+                </a>
+                <a href="#nuestro-tiempo" class="font-display tracking-wide text-antique-cream/90 hover:text-muted-gold transition-colors px-1.5 py-1 border-b border-transparent hover:border-muted-gold/60 whitespace-nowrap">
+                    Tiempo
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Portada / Hero Section -->
+    <section id="inicio" class="relative py-16 sm:py-24 px-4 text-center animate-fade-in">
+        <div class="max-w-3xl mx-auto">
+            <p class="font-antique text-xs sm:text-sm uppercase tracking-[0.3em] text-muted-gold mb-4">
+                Crónicas de nuestro amor
+            </p>
+            <h1 class="font-display italic text-4xl sm:text-6xl font-semibold text-antique-cream leading-tight mb-6">
+                Un refugio de versos<br>
+                <span class="text-dusty-rose">y tiempo eterno</span>
+            </h1>
+            <div class="ornament-divider my-6">
+                <span class="text-lg">✦</span>
+            </div>
+            <p class="text-base sm:text-lg text-parchment/85 italic leading-relaxed max-w-2xl mx-auto">
+                “En este pergamino digital guardo cada suspiro, cada palabra sincera y cada segundo desde que nuestras vidas se entrelazaron.”
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección: Nuestro Tiempo -->
+    <section id="nuestro-tiempo" class="py-12 sm:py-16 px-4 max-w-5xl mx-auto w-full">
+        <div class="text-center mb-10">
+            <p class="font-antique text-xs uppercase tracking-[0.25em] text-muted-gold mb-2">
+                Desde el 28 de febrero de 2026
+            </p>
+            <h2 class="font-display italic text-3xl sm:text-4xl text-antique-cream">
+                Nuestro Tiempo Juntos
+            </h2>
+            <div class="ornament-divider my-4">
+                <span class="text-sm">✦</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="antique-card rounded-xl p-5 text-center">
+                <div id="count-years" class="font-antique text-3xl sm:text-4xl text-muted-gold font-semibold">00</div>
+                <div class="text-xs uppercase tracking-widest text-dusty-rose mt-2 font-display">Años</div>
+            </div>
+            <div class="antique-card rounded-xl p-5 text-center">
+                <div id="count-months" class="font-antique text-3xl sm:text-4xl text-muted-gold font-semibold">00</div>
+                <div class="text-xs uppercase tracking-widest text-dusty-rose mt-2 font-display">Meses</div>
+            </div>
+            <div class="antique-card rounded-xl p-5 text-center">
+                <div id="count-days" class="font-antique text-3xl sm:text-4xl text-muted-gold font-semibold">00</div>
+                <div class="text-xs uppercase tracking-widest text-dusty-rose mt-2 font-display">Días</div>
+            </div>
+            <div class="antique-card rounded-xl p-5 text-center">
+                <div id="count-hours" class="font-antique text-3xl sm:text-4xl text-muted-gold font-semibold">00</div>
+                <div class="text-xs uppercase tracking-widest text-dusty-rose mt-2 font-display">Horas</div>
+            </div>
+            <div class="antique-card rounded-xl p-5 text-center">
+                <div id="count-minutes" class="font-antique text-3xl sm:text-4xl text-muted-gold font-semibold">00</div>
+                <div class="text-xs uppercase tracking-widest text-dusty-rose mt-2 font-display">Minutos</div>
+            </div>
+            <div class="antique-card rounded-xl p-5 text-center">
+                <div id="count-seconds" class="font-antique text-3xl sm:text-4xl text-dusty-rose font-semibold">00</div>
+                <div class="text-xs uppercase tracking-widest text-muted-gold mt-2 font-display">Segundos</div>
+            </div>
+        </div>
+
+        <p class="text-center text-sm sm:text-base italic text-parchment/80 mt-8 font-body">
+            “Ni un millón de horas bastarían para agradecer la suerte de tenerte en mi vida.”
+        </p>
+    </section>
+
+    <!-- Sección: Poemas / Escritos -->
+    <section id="poemas" class="py-12 sm:py-16 px-4 max-w-6xl mx-auto w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <p class="font-antique text-xs uppercase tracking-[0.25em] text-muted-gold mb-2">
+                    Biblioteca del alma
+                </p>
+                <h2 class="font-display italic text-3xl sm:text-4xl text-antique-cream">
+                    Poemas y Escritos
+                </h2>
+            </div>
+
+            <button id="btn-open-form" class="self-start sm:self-auto px-4 py-2 rounded-lg border border-muted-gold/40 bg-velvet-wine/40 hover:bg-velvet-wine/70 text-antique-cream text-sm font-display transition-colors">
+                + Agregar nuevo escrito
+            </button>
+        </div>
+
+        <div id="writings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Sección: Galería de Fotos y Videos -->
+    <section id="galeria" class="py-12 sm:py-16 px-4 max-w-6xl mx-auto w-full flex-grow">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <p class="font-antique text-xs uppercase tracking-[0.25em] text-muted-gold mb-2">
+                    Recuerdos inmortalizados
+                </p>
+                <h2 class="font-display italic text-3xl sm:text-4xl text-antique-cream">
+                    Fotos y Videos
+                </h2>
+            </div>
+
+            <button id="btn-open-media-form" class="self-start sm:self-auto px-4 py-2 rounded-lg border border-muted-gold/40 bg-velvet-wine/40 hover:bg-velvet-wine/70 text-antique-cream text-sm font-display transition-colors">
+                + Subir foto o video
+            </button>
+        </div>
+
+        <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="mt-16 py-8 border-t border-muted-gold/20 text-center bg-obsidian/80">
+        <p class="font-antique text-xs tracking-[0.2em] text-muted-gold/80">
+            Hecho con amor eterno · Siempre tú y yo
+        </p>
+    </footer>
+
+    <!-- Modal para leer un escrito completo -->
+    <div id="read-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="antique-card w-full max-w-2xl rounded-2xl p-6 sm:p-10 relative max-h-[90vh] overflow-y-auto border-muted-gold/60">
+            <button id="close-read-modal" class="absolute top-4 right-4 text-muted-gold hover:text-dusty-rose transition-colors p-2" aria-label="Cerrar">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="text-center mb-6">
+                <p id="modal-date" class="font-antique text-xs uppercase tracking-[0.25em] text-muted-gold mb-2"></p>
+                <h3 id="modal-title" class="font-display italic text-2xl sm:text-3xl text-antique-cream"></h3>
+                <div class="ornament-divider my-4">
+                    <span class="text-sm">✦</span>
+                </div>
+            </div>
+
+            <div id="modal-content" class="text-parchment/95 text-base sm:text-lg leading-relaxed whitespace-pre-line font-body px-1 sm:px-4"></div>
+
+            <div class="mt-8 pt-6 border-t border-muted-gold/20 flex items-center justify-center gap-4">
+                <button id="btn-edit-current" class="px-4 py-2 rounded-lg border border-muted-gold/40 text-muted-gold hover:bg-muted-gold/10 text-sm font-display transition-colors">
+                    ✎ Editar
+                </button>
+                <button id="btn-delete-current" class="px-4 py-2 rounded-lg border border-rose-400/40 text-rose-300 hover:bg-rose-900/30 text-sm font-display transition-colors">
+                    🗑 Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar / Editar un escrito -->
+    <div id="form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="antique-card w-full max-w-xl rounded-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border-muted-gold/60">
+            <button id="close-form-modal" class="absolute top-4 right-4 text-muted-gold hover:text-dusty-rose transition-colors p-2" aria-label="Cerrar">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <h3 id="form-modal-heading" class="font-antique text-xl sm:text-2xl text-muted-gold text-center mb-6">
+                Escribir nuevo poema o carta
+            </h3>
+
+            <form id="writing-form" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                <div>
+                    <label for="input-title" class="block text-sm font-display text-dusty-rose mb-1">Título</label>
+                    <input type="text" id="input-title" required placeholder="Ej: Bajo la luz de la luna"
+                        class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream placeholder-parchment/40 focus:outline-none focus:border-dusty-rose transition-colors">
+                </div>
+                <div>
+                    <label for="input-date" class="block text-sm font-display text-dusty-rose mb-1">Fecha</label>
+                    <input type="text" id="input-date" required placeholder="Ej: 18 de diciembre de 2026"
+                        class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream placeholder-parchment/40 focus:outline-none focus:border-dusty-rose transition-colors">
+                </div>
+                <div>
+                    <label for="input-content" class="block text-sm font-display text-dusty-rose mb-1">Contenido</label>
+                    <textarea id="input-content" rows="7" required placeholder="Escribe aquí tus palabras..."
+                        class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream placeholder-parchment/40 focus:outline-none focus:border-dusty-rose transition-colors resize-y"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4">
+                    <button type="button" id="btn-cancel-form" class="px-5 py-2 rounded-lg border border-parchment/30 text-parchment/80 hover:bg-white/5 font-display text-sm transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-6 py-2 rounded-lg bg-velvet-wine hover:bg-velvet-wine/80 border border-muted-gold/60 text-antique-cream font-display text-sm transition-colors">
+                        Guardar escrito
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Subir Foto o Video -->
+    <div id="media-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="antique-card w-full max-w-xl rounded-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border-muted-gold/60">
+            <button id="close-media-form-modal" class="absolute top-4 right-4 text-muted-gold hover:text-dusty-rose transition-colors p-2" aria-label="Cerrar">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <h3 class="font-antique text-xl sm:text-2xl text-muted-gold text-center mb-6">
+                Agregar recuerdo
+            </h3>
+
+            <form id="media-form" class="space-y-4">
+                <div>
+                    <label for="media-title" class="block text-sm font-display text-dusty-rose mb-1">Título o momento</label>
+                    <input type="text" id="media-title" required placeholder="Ej: Nuestra tarde favorita"
+                        class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream placeholder-parchment/40 focus:outline-none focus:border-dusty-rose transition-colors">
+                </div>
+                <div>
+                    <label for="media-date" class="block text-sm font-display text-dusty-rose mb-1">Fecha</label>
+                    <input type="text" id="media-date" required placeholder="Ej: 19 de diciembre de 2026"
+                        class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream placeholder-parchment/40 focus:outline-none focus:border-dusty-rose transition-colors">
+                </div>
+                <div>
+                    <label for="media-file" class="block text-sm font-display text-dusty-rose mb-1">Subir archivo (Foto o Video)</label>
+                    <input type="file" id="media-file" accept="image/*,video/*"
+                        class="w-full text-sm text-parchment/80 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-muted-gold/40 file:bg-velvet-wine/50 file:text-antique-cream file:font-display hover:file:bg-velvet-wine/80 cursor-pointer">
+                    <p class="text-[11px] text-parchment/50 mt-1">Se subirá a la nube mediante Cloudinary (requiere configurar tus llaves en el código).</p>
+                </div>
+
+                <div class="ornament-divider my-2">
+                    <span class="text-xs font-antique tracking-widest text-muted-gold/70">o usa un enlace</span>
+                </div>
+
+                <div>
+                    <label for="media-url" class="block text-sm font-display text-dusty-rose mb-1">URL directa o ruta (ej: media/foto1.jpg)</label>
+                    <input type="text" id="media-url" placeholder="https://... o media/mi-foto.jpg"
+                        class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream placeholder-parchment/40 focus:outline-none focus:border-dusty-rose transition-colors">
+                </div>
+                <div>
+                    <label for="media-type" class="block text-sm font-display text-dusty-rose mb-1">Tipo (si usas enlace)</label>
+                    <select id="media-type" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-muted-gold/35 text-antique-cream focus:outline-none focus:border-dusty-rose transition-colors">
+                        <option value="image">Foto / Imagen</option>
+                        <option value="video">Video (.mp4 / directo)</option>
+                    </select>
+                </div>
+
+                <p id="media-status" class="text-sm text-center text-muted-gold hidden"></p>
+
+                <div class="flex items-center justify-end gap-3 pt-4">
+                    <button type="button" id="btn-cancel-media-form" class="px-5 py-2 rounded-lg border border-parchment/30 text-parchment/80 hover:bg-white/5 font-display text-sm transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="btn-submit-media" class="px-6 py-2 rounded-lg bg-velvet-wine hover:bg-velvet-wine/80 border border-muted-gold/60 text-antique-cream font-display text-sm transition-colors">
+                        Guardar recuerdo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para ver Foto o Video en grande -->
+    <div id="media-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="antique-card w-full max-w-4xl rounded-2xl p-4 sm:p-6 relative max-h-[92vh] overflow-y-auto border-muted-gold/60">
+            <button id="close-media-view-modal" class="absolute top-3 right-3 z-10 text-muted-gold hover:text-dusty-rose transition-colors p-2 bg-obsidian/70 rounded-full" aria-label="Cerrar">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="text-center mb-4">
+                <p id="media-view-date" class="font-antique text-xs uppercase tracking-[0.25em] text-muted-gold mb-1"></p>
+                <h3 id="media-view-title" class="font-display italic text-xl sm:text-2xl text-antique-cream"></h3>
+            </div>
+
+            <div id="media-view-container" class="flex items-center justify-center bg-black/40 rounded-xl overflow-hidden border border-muted-gold/25"></div>
+
+            <div class="mt-5 flex items-center justify-center">
+                <button id="btn-delete-media" class="px-4 py-2 rounded-lg border border-rose-400/40 text-rose-300 hover:bg-rose-900/30 text-sm font-display transition-colors">
+                    🗑 Eliminar recuerdo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación para eliminar escrito -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="antique-card w-full max-w-sm rounded-2xl p-6 text-center border-rose-400/50">
+            <h4 class="font-display text-xl text-antique-cream mb-3">¿Eliminar este escrito?</h4>
+            <p class="text-sm text-parchment/80 mb-6">Esta acción borrará el pergamino de tu navegador.</p>
+            <div class="flex items-center justify-center gap-4">
+                <button id="cancel-delete" class="px-4 py-2 rounded-lg border border-parchment/30 text-parchment/90 text-sm font-display hover:bg-white/5">
+                    Cancelar
+                </button>
+                <button id="confirm-delete" class="px-4 py-2 rounded-lg bg-rose-900/80 hover:bg-rose-800 border border-rose-400/50 text-antique-cream text-sm font-display">
+                    Sí, eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. REGISTRO DE SERVICE WORKER (PWA)
+           ========================================================================= */
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('Service Worker registrado'))
+                    .catch((err) => console.log('Error al registrar SW:', err));
+            });
+        }
+
+        /* =========================================================================
+           2. ESCRITOS INICIALES
+           ========================================================================= */
+        const escritosIniciales = [
+            {
+                id: 'texto-1',
+                titulo: 'Un Millón de Horas Contigo',
+                fecha: 'Para mi amor',
+                contenido: `Hermosa mujer, se hace eterno el tiempo viendo que no estás aquí conmigo, cuando sé que tendré que esperar para volver a ver tu bello rostro, para enamorarme y perderme en ti por lo cautivadora que es tu presencia.
+
+Odio que el reloj no se detenga cuando estás conmigo porque ni mil horas bastarán para decirte todo lo que te amo y todo lo que te pienso.
+
+Un millón de horas tal vez sean suficientes, exageración o no, el tiempo contigo nunca será suficiente, pero siempre será de lo más hermoso, amor mío...`
+            },
+            {
+                id: 'texto-2',
+                titulo: 'Como el Mar y el Horizonte',
+                fecha: 'Desde el alma',
+                contenido: `Te amo y tal vez suene como todos los te amo que te he dicho y es verdad. Lo cierto es que son todos sinceros y reales, tan reales como el hecho de que desde que apareciste en mi vida has sido tú y nadie más, y nada se compara con el sentir qué suerte cuando estás cerca, cuando solo somos tú y yo y todo deja de importar.
+
+Lo único importante es estar juntos y unidos, unidos como el mar y el horizonte, juntos como dos versos de un mismo poema, tal vez más unidos que todo eso, amor mío...`
+            },
+            {
+                id: 'texto-3',
+                titulo: 'Si Supieras Lo Que Veo',
+                fecha: 'Con toda mi verdad',
+                contenido: `Si supieras cuánto me gustas no dudarías que lo que siento es algo sincero.
+
+Si supieras cuánto te amo no podrías creer en lo importante que eres para mí.
+Si supieras cuánto te pienso no preguntarás si ya te dejé de amar, porque la verdad no sales de mi mente.
+
+Si supieras lo que ven mis ojos cuando te miro no creerías y sabrías que es verdad.
+Cada vez que te digo que eres la persona más bella de todas, mi mayor deseo es poder tenerte en frente y que mi boca y voz se dejen de todo orgullo y poder decirte lo mucho que te amo desde lo más profundo de mi ser y que mi amor por ti nunca morirá...`
+            },
+            {
+                id: 'ejemplo-poema',
+                titulo: 'Susurro de Medianoche (Ejemplo)',
+                fecha: '28 de febrero de 2026',
+                contenido: `Bajo el manto de estrellas que vigila la noche,
+tu nombre es el verso que mi alma pronuncia.
+No hay reloj que alcance a medir este derroche
+de paz que en tus brazos mi vida anuncia.`
+            },
+            {
+                id: 'ejemplo-carta',
+                titulo: 'Carta a mi Eternidad (Ejemplo)',
+                fecha: '1 de marzo de 2026',
+                contenido: `Mi querida compañera,
+
+Quise dejar esta pequeña carta como muestra de lo mucho que significas para mí. Cada día a tu lado es una página nueva escrita con tinta de cariño, risas y complicidad. Gracias por existir y por hacer de mi mundo un lugar mucho más cálido.`
+            }
+        ];
+
+        /* =========================================================================
+           3. CONFIGURACIÓN DE GALERÍA (CLOUDINARY)
+           ========================================================================= */
+        const CLOUDINARY_CLOUD_NAME = 'TU_CLOUD_NAME_AQUI';
+        const CLOUDINARY_UPLOAD_PRESET = 'TU_UPLOAD_PRESET_AQUI';
+        const galeriaInicial = [];
+
+        /* =========================================================================
+           4. CONTADOR EN TIEMPO REAL
+           ========================================================================= */
+        const fechaInicio = new Date(2026, 1, 28, 0, 0, 0);
+
+        function pad(num) { return String(num).padStart(2, '0'); }
+
+        function actualizarContador() {
+            const ahora = new Date();
+            if (ahora < fechaInicio) {
+                ['years', 'months', 'days', 'hours', 'minutes', 'seconds'].forEach(u => {
+                    document.getElementById('count-' + u).textContent = '00';
+                });
+                return;
+            }
+
+            let anios = ahora.getFullYear() - fechaInicio.getFullYear();
+            let meses = ahora.getMonth() - fechaInicio.getMonth();
+            let dias = ahora.getDate() - fechaInicio.getDate();
+            let horas = ahora.getHours() - fechaInicio.getHours();
+            let minutos = ahora.getMinutes() - fechaInicio.getMinutes();
+            let segundos = ahora.getSeconds() - fechaInicio.getSeconds();
+
+            if (segundos < 0) { segundos += 60; minutos--; }
+            if (minutos < 0) { minutos += 60; horas--; }
+            if (horas < 0) { horas += 24; dias--; }
+            if (dias < 0) {
+                const ultimoDiaMesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+                dias += ultimoDiaMesAnterior;
+                meses--;
+            }
+            if (meses < 0) { meses += 12; anios--; }
+
+            document.getElementById('count-years').textContent = pad(anios);
+            document.getElementById('count-months').textContent = pad(meses);
+            document.getElementById('count-days').textContent = pad(dias);
+            document.getElementById('count-hours').textContent = pad(horas);
+            document.getElementById('count-minutes').textContent = pad(minutos);
+            document.getElementById('count-seconds').textContent = pad(segundos);
+        }
+
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+
+        /* =========================================================================
+           5. POEMAS / ESCRITOS (localStorage)
+           ========================================================================= */
+        const STORAGE_KEY = 'nuestro_refugio_escritos_v1';
+        let escritos = [];
+        let currentOpenId = null;
+
+        function cargarEscritos() {
+            const guardados = localStorage.getItem(STORAGE_KEY);
+            if (guardados) {
+                try { escritos = JSON.parse(guardados); }
+                catch (e) { escritos = [...escritosIniciales]; }
+            } else {
+                escritos = [...escritosIniciales];
+                guardarEscritos();
+            }
+        }
+
+        function guardarEscritos() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(escritos));
+        }
+
+        function renderizarEscritos() {
+            const grid = document.getElementById('writings-grid');
+            grid.innerHTML = '';
+
+            if (escritos.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-parchment/60 italic">
+                        Aún no hay escritos guardados. Pulsa "+ Agregar nuevo escrito" para crear el primero.
+                    </div>
+                `;
+                return;
+            }
+
+            escritos.forEach((escrito) => {
+                const card = document.createElement('article');
+                card.className = 'antique-card rounded-xl p-6 cursor-pointer flex flex-col justify-between h-full group';
+                card.addEventListener('click', () => abrirModalLectura(escrito.id));
+
+                const extracto = escrito.contenido.length > 140
+                    ? escrito.contenido.substring(0, 140).trim() + '...'
+                    : escrito.contenido;
+
+                card.innerHTML = `
+                    <div>
+                        <p class="font-antique text-[11px] uppercase tracking-[0.2em] text-muted-gold mb-2">
+                            ${escapeHTML(escrito.fecha)}
+                        </p>
+                        <h3 class="font-display italic text-xl text-antique-cream group-hover:text-dusty-rose transition-colors mb-3">
+                            ${escapeHTML(escrito.titulo)}
+                        </h3>
+                        <p class="text-sm text-parchment/80 leading-relaxed whitespace-pre-line mb-4">
+                            ${escapeHTML(extracto)}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-muted-gold/20 flex items-center justify-between text-xs font-antique tracking-wider text-muted-gold group-hover:text-dusty-rose transition-colors">
+                        <span>Leer pergamino</span>
+                        <span>→</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* =========================================================================
+           6. GALERÍA (FOTOS Y VIDEOS)
+           ========================================================================= */
+        const MEDIA_STORAGE_KEY = 'nuestro_refugio_galeria_v1';
+        let galeria = [];
+        let currentMediaId = null;
+
+        function cargarGaleria() {
+            const guardada = localStorage.getItem(MEDIA_STORAGE_KEY);
+            if (guardada) {
+                try { galeria = JSON.parse(guardada); }
+                catch (e) { galeria = [...galeriaInicial]; }
+            } else {
+                galeria = [...galeriaInicial];
+                guardarGaleria();
+            }
+        }
+
+        function guardarGaleria() {
+            localStorage.setItem(MEDIA_STORAGE_KEY, JSON.stringify(galeria));
+        }
+
+        function renderizarGaleria() {
+            const grid = document.getElementById('media-grid');
+            grid.innerHTML = '';
+
+            if (galeria.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-parchment/60 italic">
+                        Aún no hay fotos ni videos. Pulsa "+ Subir foto o video" para guardar el primer recuerdo.
+                    </div>
+                `;
+                return;
+            }
+
+            galeria.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'antique-card rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between group';
+                card.addEventListener('click', () => abrirModalMedia(item.id));
+
+                const mediaPreview = item.tipo === 'video'
+                    ? `
+                        <div class="relative h-56 bg-black/60 flex items-center justify-center overflow-hidden">
+                            <video src="${escapeHTML(item.url)}" class="w-full h-full object-cover opacity-80" muted preload="metadata"></video>
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+                                <span class="w-12 h-12 rounded-full bg-velvet-wine/85 border border-muted-gold/70 flex items-center justify-center text-antique-cream text-lg shadow-lg">▶</span>
+                            </div>
+                        </div>
+                    `
+                    : `
+                        <div class="relative h-56 bg-black/40 overflow-hidden">
+                            <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.titulo)}" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                    `;
+
+                card.innerHTML = `
+                    ${mediaPreview}
+                    <div class="p-4">
+                        <p class="font-antique text-[10px] uppercase tracking-[0.2em] text-muted-gold mb-1">
+                            ${escapeHTML(item.fecha)}
+                        </p>
+                        <h3 class="font-display italic text-lg text-antique-cream group-hover:text-dusty-rose transition-colors">
+                            ${escapeHTML(item.titulo)}
+                        </h3>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        async function subirACloudinary(file) {
+            const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`;
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+            const response = await fetch(url, { method: 'POST', body: formData });
+            if (!response.ok) throw new Error('Error al subir el archivo a Cloudinary.');
+            const data = await response.json();
+            return {
+                url: data.secure_url,
+                tipo: data.resource_type === 'video' ? 'video' : 'image'
+            };
+        }
+
+        /* Modales */
+        const readModal = document.getElementById('read-modal');
+        const formModal = document.getElementById('form-modal');
+        const confirmModal = document.getElementById('confirm-modal');
+        const mediaFormModal = document.getElementById('media-form-modal');
+        const mediaViewModal = document.getElementById('media-view-modal');
+
+        function abrirModalLectura(id) {
+            const escrito = escritos.find(e => e.id === id);
+            if (!escrito) return;
+            currentOpenId = id;
+            document.getElementById('modal-title').textContent = escrito.titulo;
+            document.getElementById('modal-date').textContent = escrito.fecha;
+            document.getElementById('modal-content').textContent = escrito.contenido;
+            readModal.classList.remove('hidden');
+            readModal.classList.add('flex');
+        }
+
+        function cerrarModalLectura() {
+            readModal.classList.add('hidden');
+            readModal.classList.remove('flex');
+        }
+
+        function abrirModalFormulario(escritoAEditar = null) {
+            const heading = document.getElementById('form-modal-heading');
+            const editIdInput = document.getElementById('edit-id');
+            const titleInput = document.getElementById('input-title');
+            const dateInput = document.getElementById('input-date');
+            const contentInput = document.getElementById('input-content');
+
+            if (escritoAEditar) {
+                heading.textContent = 'Editar escrito';
+                editIdInput.value = escritoAEditar.id;
+                titleInput.value = escritoAEditar.titulo;
+                dateInput.value = escritoAEditar.fecha;
+                contentInput.value = escritoAEditar.contenido;
+            } else {
+                heading.textContent = 'Escribir nuevo poema o carta';
+                editIdInput.value = '';
+                titleInput.value = '';
+                const hoy = new Date();
+                dateInput.value = hoy.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+                contentInput.value = '';
+            }
+
+            formModal.classList.remove('hidden');
+            formModal.classList.add('flex');
+        }
+
+        function cerrarModalFormulario() {
+            formModal.classList.add('hidden');
+            formModal.classList.remove('flex');
+        }
+
+        function abrirModalMediaForm() {
+            document.getElementById('media-form').reset();
+            const hoy = new Date();
+            document.getElementById('media-date').value = hoy.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            const statusEl = document.getElementById('media-status');
+            statusEl.classList.add('hidden');
+            statusEl.textContent = '';
+            mediaFormModal.classList.remove('hidden');
+            mediaFormModal.classList.add('flex');
+        }
+
+        function cerrarModalMediaForm() {
+            mediaFormModal.classList.add('hidden');
+            mediaFormModal.classList.remove('flex');
+        }
+
+        function abrirModalMedia(id) {
+            const item = galeria.find(m => m.id === id);
+            if (!item) return;
+            currentMediaId = id;
+            document.getElementById('media-view-title').textContent = item.titulo;
+            document.getElementById('media-view-date').textContent = item.fecha;
+
+            const container = document.getElementById('media-view-container');
+            if (item.tipo === 'video') {
+                container.innerHTML = `<video src="${escapeHTML(item.url)}" controls autoplay class="max-h-[65vh] w-auto max-w-full rounded-lg"></video>`;
+            } else {
+                container.innerHTML = `<img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.titulo)}" class="max-h-[65vh] w-auto max-w-full object-contain rounded-lg">`;
+            }
+
+            mediaViewModal.classList.remove('hidden');
+            mediaViewModal.classList.add('flex');
+        }
+
+        function cerrarModalMedia() {
+            document.getElementById('media-view-container').innerHTML = '';
+            mediaViewModal.classList.add('hidden');
+            mediaViewModal.classList.remove('flex');
+        }
+
+        /* Eventos de UI */
+        document.getElementById('btn-open-form').addEventListener('click', () => abrirModalFormulario(null));
+        document.getElementById('close-read-modal').addEventListener('click', cerrarModalLectura);
+        document.getElementById('close-form-modal').addEventListener('click', cerrarModalFormulario);
+        document.getElementById('btn-cancel-form').addEventListener('click', cerrarModalFormulario);
+
+        document.getElementById('btn-open-media-form').addEventListener('click', abrirModalMediaForm);
+        document.getElementById('close-media-form-modal').addEventListener('click', cerrarModalMediaForm);
+        document.getElementById('btn-cancel-media-form').addEventListener('click', cerrarModalMediaForm);
+        document.getElementById('close-media-view-modal').addEventListener('click', cerrarModalMedia);
+
+        readModal.addEventListener('click', (e) => { if (e.target === readModal) cerrarModalLectura(); });
+        formModal.addEventListener('click', (e) => { if (e.target === formModal) cerrarModalFormulario(); });
+        mediaFormModal.addEventListener('click', (e) => { if (e.target === mediaFormModal) cerrarModalMediaForm(); });
+        mediaViewModal.addEventListener('click', (e) => { if (e.target === mediaViewModal) cerrarModalMedia(); });
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            }
+        });
+
+        document.getElementById('btn-edit-current').addEventListener('click', () => {
+            const escrito = escritos.find(e => e.id === currentOpenId);
+            if (!escrito) return;
+            cerrarModalLectura();
+            abrirModalFormulario(escrito);
+        });
+
+        document.getElementById('btn-delete-current').addEventListener('click', () => {
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        });
+
+        document.getElementById('cancel-delete').addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        });
+
+        document.getElementById('confirm-delete').addEventListener('click', () => {
+            escritos = escritos.filter(e => e.id !== currentOpenId);
+            guardarEscritos();
+            renderizarEscritos();
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+            cerrarModalLectura();
+        });
+
+        document.getElementById('writing-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const titulo = document.getElementById('input-title').value.trim();
+            const fecha = document.getElementById('input-date').value.trim();
+            const contenido = document.getElementById('input-content').value.trim();
+
+            if (!titulo || !contenido) return;
+
+            if (editId) {
+                const index = escritos.findIndex(item => item.id === editId);
+                if (index !== -1) escritos[index] = { id: editId, titulo, fecha, contenido };
+            } else {
+                escritos.unshift({ id: 'custom-' + Date.now(), titulo, fecha, contenido });
+            }
+
+            guardarEscritos();
+            renderizarEscritos();
+            cerrarModalFormulario();
+        });
+
+        document.getElementById('media-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const titulo = document.getElementById('media-title').value.trim();
+            const fecha = document.getElementById('media-date').value.trim();
+            const fileInput = document.getElementById('media-file');
+            const urlInput = document.getElementById('media-url').value.trim();
+            const typeInput = document.getElementById('media-type').value;
+            const statusEl = document.getElementById('media-status');
+            const submitBtn = document.getElementById('btn-submit-media');
+
+            const file = fileInput.files[0];
+            if (!file && !urlInput) {
+                statusEl.textContent = 'Selecciona un archivo o pega un enlace.';
+                statusEl.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            statusEl.classList.remove('hidden');
+
+            try {
+                let finalUrl = urlInput;
+                let finalType = typeInput;
+
+                if (file) {
+                    if (CLOUDINARY_CLOUD_NAME === 'TU_CLOUD_NAME_AQUI' || CLOUDINARY_UPLOAD_PRESET === 'TU_UPLOAD_PRESET_AQUI') {
+                        throw new Error('Primero configura tu CLOUD_NAME y UPLOAD_PRESET de Cloudinary en el código.');
+                    }
+                    statusEl.textContent = 'Subiendo archivo a la nube, espera un momento...';
+                    const uploaded = await subirACloudinary(file);
+                    finalUrl = uploaded.url;
+                    finalType = uploaded.tipo;
+                }
+
+                galeria.unshift({
+                    id: 'media-' + Date.now(),
+                    titulo,
+                    fecha,
+                    url: finalUrl,
+                    tipo: finalType
+                });
+
+                guardarGaleria();
+                renderizarGaleria();
+                cerrarModalMediaForm();
+            } catch (err) {
+                statusEl.textContent = err.message;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        document.getElementById('btn-delete-media').addEventListener('click', () => {
+            galeria = galeria.filter(m => m.id !== currentMediaId);
+            guardarGaleria();
+            renderizarGaleria();
+            cerrarModalMedia();
+        });
+
+        // Inicializar
+        cargarEscritos();
+        renderizarEscritos();
+        cargarGaleria();
+        renderizarGaleria();
+    </script>
+</body>
+</html>

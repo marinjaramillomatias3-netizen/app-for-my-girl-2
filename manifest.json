@@ -1,0 +1,18 @@
+{
+  "name": "Nuestro Refugio Eterno",
+  "short_name": "Nuestro Refugio",
+  "description": "Un refugio de versos, recuerdos y tiempo eterno.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0a14",
+  "theme_color": "#4a1936",
+  "icons": [
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
